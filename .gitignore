@@ -1,0 +1,24 @@
+# Ignore Python virtual env
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Databases (keep these OUT of git)
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+feed.db
+
+# Env / secrets
+.env
+
+# OS/editor noise
+.DS_Store
+
+# (Optional) frontend/build
+node_modules/
+dist/

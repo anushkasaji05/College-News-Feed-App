@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>College News Feed</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <!-- NEW: dev-only visibility rule -->
+  <style>
+    /* When developer mode is OFF, hide dev-only elements */
+    body.dev-off .dev-only { display: none; }
+  </style>
+  <script src="/static/app.js" defer></script>
+</head>
+<body class="dev-off"><!-- NEW: start with dev mode OFF -->
+  <h1>College News Feed</h1>
+
+  <div class="buttons">
+    <button onclick="loadPosts()">Load More</button>
+    <button onclick="loadHot()">Top 10</button>
+    <button onclick="loadHot()">Popular</button>
+    <button onclick="loadCold()">Archival</button>
+
+    <!-- NEW: Developer mode toggle -->
+    <label style="margin-left:12px;">
+      <input type="checkbox" id="devToggle" onchange="toggleDeveloperMode(this.checked)" />
+      Developer mode
+    </label>
+  </div>
+
+  <table id="postsTable">
+    <thead>
+      <tr>
+        <th class="dev-only">ID</th>        <!-- NEW -->
+        <th class="dev-only">Score</th>     <!-- NEW -->
+        <th>Post</th>
+        <th>Likes</th>
+        <th>Comments</th>
+        <th>Add Comment</th>
+      </tr>
+    </thead>
+    <tbody id="postsBody"></tbody>
+  </table>
+</body>
+</html>
